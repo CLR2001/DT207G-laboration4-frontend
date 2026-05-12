@@ -4,6 +4,8 @@
  * @description Manages the Single Page Application (SPA) logic.
  */
 
+import { loggedInStatusOnLoad } from './login-handler'; 
+
 interface PageModule {
   readonly pageTemplate: HTMLTemplateElement;
 }
@@ -19,7 +21,7 @@ if (Object.keys(pageFiles).length === 0) {
 }
 
 const pageInits: Record<string, () => void> = {
-  
+  'index': loggedInStatusOnLoad
 };
 
 /**

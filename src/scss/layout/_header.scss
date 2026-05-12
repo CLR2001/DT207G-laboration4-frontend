@@ -24,12 +24,12 @@ header {
   }
 }
 
-.green {
-  color: green;
+.logged-in-status {
+  color: red;
 }
 
-.red {
-  color: red;
+.logged-in {
+  color: green;
 }
 
 @media (min-width: 800px) {
