@@ -1,2 +1,69 @@
 @use '../core/' as *;
 
+.log-in-form {
+  width: min(100%, 800px);
+  margin: auto;
+  padding-top: 0;
+  border-radius: 1rem;
+  background-color: $color-primary;
+}
+
+.log-in-form-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  border-radius: 1rem 1rem 0 0;
+  button {
+    padding: 2rem 1rem;
+    cursor: default;
+    &[data-active="false"] {
+      background-color: color-mix(in srgb, var(--color-primary), black 50%);
+      cursor: pointer;
+    }
+  }
+  button:nth-child(1)[data-active="false"] { 
+    box-shadow: inset -3px -3px 5px rgba(0, 0, 0, 0.2);
+  }
+  button:nth-child(2)[data-active="false"] { 
+    box-shadow: inset 3px -3px 5px rgba(0, 0, 0, 0.2);
+  }
+}
+
+button[data-active="true"] {
+  z-index: 1;
+}
+
+.log-in-ui-button {
+  border-top-left-radius: 1rem;
+}
+
+.register-ui-button {
+  border-top-right-radius: 1rem;
+}
+
+.log-in-form-content {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem $standard-padding;
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 1ch;
+  }
+  .buttons-container {
+    flex-direction: row;
+    gap: 2rem;
+    margin: auto;
+    button {
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      text-decoration: underline;
+    }
+  }
+}
+
+input {
+  padding: 4px;
+  border-radius: 5px;
+  background-color: white;
+}

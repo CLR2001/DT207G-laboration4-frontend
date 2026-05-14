@@ -4,7 +4,30 @@
  * @description Handles the logic for logging in and out.
  */
 
-export async function loggedInStatusOnLoad(): Promise<void> {
+export function initLogin(): void {
+  loggedInStatusOnLoad();
+  toggleLogInFormContent(true);
+
+  const logInUIButton = document.querySelector<HTMLButtonElement>('.log-in-ui-button');
+  const registerUIButton = document.querySelector<HTMLButtonElement>('.register-ui-button');
+  if(logInUIButton && registerUIButton) {
+
+    logInUIButton.addEventListener('click', () => {
+      toggleLogInFormContent(true);
+      logInUIButton.dataset.active = 'true';
+      registerUIButton.dataset.active = 'false';
+    });
+
+    registerUIButton.addEventListener('click', () => {
+      toggleLogInFormContent(false);
+      logInUIButton.dataset.active = 'false';
+      registerUIButton.dataset.active = 'true';
+    });
+  }
+
+}
+
+async function loggedInStatusOnLoad(): Promise<void> {
   const token = localStorage.getItem('token');
   
   if (!token) {
@@ -20,11 +43,11 @@ export async function loggedInStatusOnLoad(): Promise<void> {
     });
 
     if(response.ok) {
-      const data = await response.json();
       applyLoggedInUI();
     }
   } catch (error) {
-
+    console.log('Error', error);   
+    applyLoggedOutUI();
   }
 }
 
@@ -35,6 +58,7 @@ export async function loggedInStatusOnLoad(): Promise<void> {
 function applyLoggedInUI(): void {
   toggleLogOutButton();
   toggleLoggedInStatus(true);
+  toggleLogInForm(true);
 }
 
 /**
@@ -44,6 +68,7 @@ function applyLoggedInUI(): void {
 function applyLoggedOutUI(): void {
   toggleLogOutButton();
   toggleLoggedInStatus(false);
+  toggleLogInForm(false);
 }
 
 /**
@@ -61,8 +86,35 @@ function toggleLogOutButton(): void {
  * @param isLoggedIn - Whether the user is logged in or not.
  */
 function toggleLoggedInStatus(isLoggedIn: boolean): void {
-   const status = document.querySelector<HTMLSpanElement>('.logged-in-status');
+  const status = document.querySelector<HTMLSpanElement>('.logged-in-status');
   if(!status) return;
   status.textContent = isLoggedIn ? 'Ja' : 'Nej';
   status.classList.toggle('logged-in', isLoggedIn);
+}
+
+/**
+ * @function toggleLogInForm
+ * @description Toggles visibility of log in/register form.
+ * @param isLoggedIn - Whether the user is logged in or not.
+ */
+function toggleLogInForm(isLoggedIn: boolean): void {
+  const form = document.querySelector<HTMLElement>('.log-in-container');
+  if(!form) return;
+  form.classList.toggle('hidden', isLoggedIn);
+}
+
+/**
+ * @function toggleLogInFormContent
+ * @description Toggles visibility of log in/register button.
+ * @param logIn - Whether the login or register UI is in use.
+ */
+function toggleLogInFormContent(logIn: boolean): void {
+  const elements = document.querySelectorAll('.e-mail');
+  const logInButton = document.querySelector<HTMLButtonElement>('.log-in-button');
+  const registerButton = document.querySelector<HTMLButtonElement>('.register-button');
+  elements.forEach(element => {
+    element.classList.toggle('hidden', logIn);
+  })
+  logInButton?.classList.toggle('hidden', !logIn);
+  registerButton?.classList.toggle('hidden', logIn);
 }
