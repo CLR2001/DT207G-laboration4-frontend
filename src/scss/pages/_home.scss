@@ -3,6 +3,9 @@
 .main-section {
   display: grid;
   gap: 4rem;
+  h2 {
+    text-align: center;
+  }
 }
 
 .log-in-form {
@@ -104,4 +107,35 @@ input {
   &:hover {
     transform: scale(1.02);
   }
+  &:active {
+    transform: scale(1);
+  }
+}
+
+#log-in-message {
+  text-align: center;
+  color: red;
+}
+
+#fetched-message {
+  text-align: center;
+}
+
+.secret-image {
+  height: 50vh;
+  margin: auto;
+}
+
+.spinner {
+  width: 3rem;
+  aspect-ratio: 1 / 1;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-top-color: $text-primary;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
