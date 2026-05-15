@@ -1,5 +1,10 @@
 @use '../core/' as *;
 
+.main-section {
+  display: grid;
+  gap: 4rem;
+}
+
 .log-in-form {
   width: min(100%, 800px);
   margin: auto;
@@ -66,4 +71,37 @@ input {
   padding: 4px;
   border-radius: 5px;
   background-color: white;
+}
+
+.message-list {
+  list-style-type: disc;
+  color: red;
+  padding: 0 1rem 1rem 1rem;
+  &:empty {
+    display: none;
+  }
+}
+
+.secret-button {
+  margin: auto;
+  padding: 1rem 2rem;
+  border: 2px solid black;
+  border-radius: 1ch;
+  background: linear-gradient(
+    to bottom right,
+    #ca0000,
+    #ce6700,
+    #caca00,
+    #00c500,
+    #0000c9,
+    #4b0082,
+    #8b00ff
+  );
+  color: white;
+  font-size: 1.5em;
+  font-weight: 700;
+  text-shadow: 2px 2px 3px black;
+  &:hover {
+    transform: scale(1.02);
+  }
 }

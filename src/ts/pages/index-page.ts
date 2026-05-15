@@ -9,25 +9,26 @@ template.innerHTML = `
       </div>
       <form class="log-in-form-content">
         <div>
-          <label for="username">Användarnamn</label>
+          <label for="username" id="username-label">Användarnamn</label>
           <input type="text" name="username" id="username">
         </div>
         <div>
           <label for="e-mail" class="e-mail">E-post</label>
-          <input type="text" class="e-mail" name="e-mail" id="e-mail">
+          <input type="email" class="e-mail" name="e-mail" id="e-mail">
         </div>
         <div>
           <label for="password">Lösenord</label>
-          <input type="text" name="password" id="password">
+          <input type="password" name="password" id="password" autocomplete="off">
         </div>
         <div class="buttons-container">
           <button class="log-in-button">Logga in</button>
           <button class="register-button">Registrera</button>
           <button class="clear-button">Rensa</button>
         </div>
+        <ul class="message-list"></ul>
       </form>
-      <ul class="message-list"></ul>
     </div>
+    <button class="secret-button">Hämta hemlig data</button>
   </section>
 </section>
 `;
