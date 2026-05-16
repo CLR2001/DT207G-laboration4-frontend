@@ -410,7 +410,7 @@ async function fetchSecretData(): Promise<void> {
     img.classList.add('secret-image');
 
     const audio = new Audio('/dramatic-fart.mp3');
-    audio.volume = 0.8;
+    audio.volume = 0.5;
     audio.play();
 
     const triggerTime = 7.5; 
